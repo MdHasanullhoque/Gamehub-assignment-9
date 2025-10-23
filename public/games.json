@@ -1,0 +1,62 @@
+[
+  {
+    "id": "1",
+    "title": "PUBG Mobile",
+    "coverPhoto": "https://cdn.akamai.steamstatic.com/steam/apps/578080/header.jpg",
+    "category": "Battle Royale / FPS",
+    "downloadLink": "https://www.pubgmobile.com/en-US/home.shtml",
+    "description": "PUBG Mobile is an online multiplayer battle royale where 100 players fight to survive until only one remains.",
+    "ratings": "4.5",
+    "developer": "Krafton"
+  },
+  {
+    "id": "2",
+    "title": "Garena Free Fire",
+    "coverPhoto": "https://ff.garena.com/images/wallpapers/freefire-01.jpg",
+    "category": "Battle Royale / Shooter",
+    "downloadLink": "https://ff.garena.com/",
+    "description": "Free Fire is a survival shooter game set on a remote island where 50 players compete to be the last survivor.",
+    "ratings": "4.3",
+    "developer": "Garena"
+  },
+  {
+    "id": "3",
+    "title": "Clash of Clans",
+    "coverPhoto": "https://supercell.com/images/7fda2c7e8c22cc19f49d49f3aa44a37e/bg_clashofclans.bb7eab74.jpg",
+    "category": "Strategy / Base Building",
+    "downloadLink": "https://supercell.com/en/games/clashofclans/",
+    "description": "Build your village, raise a clan, and compete in epic clan wars in this classic strategy game.",
+    "ratings": "4.6",
+    "developer": "Supercell"
+  },
+  {
+    "id": "4",
+    "title": "Call of Duty: Mobile",
+    "coverPhoto": "https://www.callofduty.com/content/dam/atvi/callofduty/cod-touchui/home/hero/codm-hero.jpg",
+    "category": "FPS / Action",
+    "downloadLink": "https://www.callofduty.com/mobile",
+    "description": "Experience the thrill of Call of Duty on mobile with high-quality multiplayer and battle royale gameplay.",
+    "ratings": "4.4",
+    "developer": "Activision"
+  },
+  {
+    "id": "5",
+    "title": "Genshin Impact",
+    "coverPhoto": "https://upload-static.hoyoverse.com/contentweb/20210719/2021071914350634476.jpg",
+    "category": "Action RPG / Adventure",
+    "downloadLink": "https://genshin.hoyoverse.com/",
+    "description": "Explore Teyvat, master elemental powers, and uncover the mysteries of this open-world action RPG.",
+    "ratings": "4.7",
+    "developer": "HoYoverse"
+  },
+  {
+    "id": "6",
+    "title": "Valorant",
+    "coverPhoto": "https://images.contentstack.io/v3/assets/bltb6530b271fddd0b1/blt9f94e2f4cb7f7a40/5ecb8f42dc04f55e15684cb2/VALORANT_Jett_Raze_1920x1080.jpg",
+    "category": "FPS / Tactical Shooter",
+    "downloadLink": "https://playvalorant.com/",
+    "description": "A 5v5 tactical shooter that blends precise gunplay with unique agent abilities for intense competitive matches.",
+    "ratings": "4.6",
+    "developer": "Riot Games"
+  }
+]
