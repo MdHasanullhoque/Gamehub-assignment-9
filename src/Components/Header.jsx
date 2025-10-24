@@ -38,12 +38,12 @@ const Header = () => {
                     Game List
                 </NavLink>
 
-                <NavLink
+                {/* <NavLink
                     to="/GamesDetails"
                     className={({ isActive }) => isActive ? "text-blue-400 font-bold" : "hover:text-blue-300"}
                 >
                     Game Details
-                </NavLink>
+                </NavLink> */}
 
 
 
@@ -55,7 +55,7 @@ const Header = () => {
 
             {/* Right Side: Login */}
             <NavLink
-                to="/auth"
+                to="/signup"
                 className="hover:text-blue-300"
             >
                 Login

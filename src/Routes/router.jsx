@@ -3,11 +3,13 @@ import Home from "../Layouts/Home";
 import HomePageMain from "../Layouts/HomePageMain";
 import GamesList from "../Layouts/GamesList";
 import GamesDetails from "../Layouts/GamesDetails";
+import SignUp from "../Layouts/SignUp";
+import Signin from "../Layouts/Signin";
 
 const router = createBrowserRouter([
     {
         path: "/",
-        element: <Home />, 
+        element: <Home />,
         children: [
             { index: true, element: <HomePageMain /> }, // homepage
 
@@ -17,8 +19,10 @@ const router = createBrowserRouter([
 
             { path: "/GamesDetails/:id", element: <GamesDetails /> },
 
+            { path: "/signup", element: <SignUp /> },
 
-            { path: "/auth", element: <h2>Authentication Layout</h2> },
+            { path: "/signin", element: <Signin /> },
+
 
 
         ]
