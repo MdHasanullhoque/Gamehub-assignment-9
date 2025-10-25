@@ -1,65 +1,135 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Link } from "react-router-dom";
+import { IoEyeOutline, IoEyeOffOutline } from "react-icons/io5";
+import { signInWithEmailAndPassword, signOut } from 'firebase/auth';
+import { auth } from '../firebase/firebase.config';
+import { toast, ToastContainer } from "react-toastify";
+import "react-toastify/dist/ReactToastify.css";
+
+
+
 const Signin = () => {
+    const [user, setUser] = useState(null)
+    const [show, setShow] = useState(false);
+
+    const handleSignin = (e) => {
+        e.preventDefault();
+        const email = e.target.email?.value;
+        const password = e.target.password?.value;
+        console.log("Email:", email, "Password:", password);
+
+
+        signInWithEmailAndPassword(auth, email, password)
+
+            .then((res) => {
+                console.log(res)
+                setUser(res.user)
+                toast.success("Signin successful");
+            })
+            .catch((e) => {
+                toast.error(e.message);
+                <ToastContainer position="top-right" />
+
+            });
+
+
+    }
+    console.log(user)
+
+    const handleSignOut = () => {
+        signOut(auth).then(() => {
+            toast.success("signOut successful")
+            setUser(null)
+        }).catch((e) => {
+            toast.error(e.message)
+        })
+
+    }
+
     return (
-        <div>
-            <div className="min-h-screen flex items-center justify-center bg-gray-100">
-                <div className="bg-white shadow-lg rounded-xl p-8 w-full max-w-md">
-                    <h2 className="text-2xl font-semibold text-center mb-6 text-indigo-600">
-                        Sign in
-                    </h2>
+        <div className="min-h-screen flex items-center justify-center bg-gray-100">
+            <div className="bg-white shadow-lg rounded-xl p-8 w-full max-w-md">
+                <h2 className="text-2xl font-semibold text-center mb-6 text-indigo-600">
+                    Sign in
+                </h2>
 
-                    <div className="mb-4 text-left">
-                        <label className="block text-gray-700 mb-1 font-medium">Email</label>
-                        <input
-                            type="email"
-                            placeholder="Enter your email"
-                            className="w-full border px-3 py-2 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500"
-                        />
-                    </div>
-
-                    <div className="mb-4">
-                        <label className="block text-gray-700 mb-1 text-left font-medium">Password</label>
-                        <input
-                            type="password"
-                            placeholder="Enter password"
-                            className="w-full border px-3 py-2 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500"
-                        />
-                    </div>
-
-                    <button className="w-full bg-indigo-600 text-white py-2 rounded-lg hover:bg-indigo-700 transition font-medium">
-                        Sign in
-                    </button>
-
-                    {/* Divoider */}
-                    <div className="flex items-center my-6">
-                        <div className="flex-grow h-px bg-gray-300"></div>
-                        <span className="mx-4 text-gray-500 font-medium">or</span>
-                        <div className="flex-grow h-px bg-gray-300"></div>
-                    </div>
-
-                    {/* Google Button */}
-                    <button className="w-full flex items-center justify-center gap-2 border
-                   bg-white text-black  border-gray-300 py-2 rounded-lg hover:bg-gray-100 transition">
+                {user ? (
+                    <div className='text-center space-y-3'>
                         <img
-                            src="https://upload.wikimedia.org/wikipedia/commons/5/53/Google_%22G%22_Logo.svg"
-                            alt="Google Logo"
-                            className="w-5 h-5"
+                            src={user?.photoURL || "https://placekitten.com/40/40"}
+                            alt=""
+                            className="w-32 h-32 rounded-full mx-auto"
                         />
-                        Continue with Google
-                    </button>
 
+                        <p>{user.email}</p>
+                        <h2>{user.displayName || "User"}</h2>
+                        <button onClick={handleSignOut} className='border-2'>Sign Out</button>
+                    </div>) :
+                    <form onSubmit={handleSignin}>
+                        {/* Email */}
+                        <div className="mb-4 text-left">
+                            <label className="block text-gray-700 mb-1 font-medium">Email</label>
+                            <input
+                                name="email"
+                                type="email"
+                                placeholder="Enter your email"
+                                className="w-full border px-3 py-2 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                                required
+                            />
+                        </div>
 
+                        {/* Password */}
+                        <div className="mb-4 relative">
+                            <label className="block text-gray-700 mb-1 font-medium text-left">Password</label>
+                            <input
+                                name="password"
+                                type={show ? "text" : "password"}
+                                placeholder="Enter password"
+                                className="w-full border px-3 py-2 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                                required
+                            />
+                            <span
+                                onClick={() => setShow(!show)}
+                                className="absolute right-[8px] top-[40px] cursor-pointer z-50  text-gray-500"
+                            >
+                                {show ? <IoEyeOffOutline size={20} /> : <IoEyeOutline size={20} />}
+                            </span>
+                        </div>
 
-                    <p className="text-sm text-gray-500 mt-4 text-center">
-                        Don't have an account?{" "}
-                        <Link to="/signup" className="text-indigo-600 hover:underline">
-                            Sign Up
-                        </Link>
-                    </p>
+                        {/* Submit Button */}
+                        <button
+                            type="submit"
+                            className="w-full bg-indigo-600 text-white py-2 rounded-lg hover:bg-indigo-700 transition font-medium"
+                        >
+                            Sign in
+                        </button>
+                    </form>}
+
+                {/* Divider */}
+                <div className="flex items-center my-6">
+                    <div className="flex-grow h-px bg-gray-300"></div>
+                    <span className="mx-4 text-gray-500 font-medium">or</span>
+                    <div className="flex-grow h-px bg-gray-300"></div>
                 </div>
-            </div>
 
+                {/* Google Button */}
+                <button className="w-full flex items-center justify-center gap-2 border bg-white text-black border-gray-300 py-2 rounded-lg hover:bg-gray-100 transition">
+                    <img
+                        src="https://upload.wikimedia.org/wikipedia/commons/5/53/Google_%22G%22_Logo.svg"
+                        alt="Google Logo"
+                        className="w-5 h-5"
+                    />
+                    Continue with Google
+                </button>
+
+                {/* Signup Link */}
+                <p className="text-sm text-gray-500 mt-4 text-center">
+                    Don't have an account?{" "}
+                    <Link to="/signup" className="text-indigo-600 hover:underline">
+                        Sign Up
+                    </Link>
+                </p>
+            </div>
         </div>
     );
 };
