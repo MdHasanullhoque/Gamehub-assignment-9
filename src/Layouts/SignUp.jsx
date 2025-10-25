@@ -1,36 +1,57 @@
-import React from 'react';
+import { createUserWithEmailAndPassword } from 'firebase/auth';
+import React, { useState } from 'react';
 import { Link } from "react-router-dom";
-
+import { auth } from '../firebase/firebase.config';
+import { toast } from "react-toastify";
+import { IoEyeOutline } from "react-icons/io5";
+import { FaEyeSlash } from "react-icons/fa";
 
 const SignUp = () => {
+    const [show, setShow] = useState(false);
 
     const handleSignup = (e) => {
         e.preventDefault();
-        const email=e.target.email;
-        const password=e.target.password;
+        const email = e.target.email.value;
+        const password = e.target.password.value;
 
-        console.log("signup enter", {email, password});
+        console.log("signup enter", { email, password });
+        console.log(password.length);
+        // if (password.length < 6) {
+        //     toast.error("Password should be at least 6 digit")
+        //     return;
+        // }
+
+        const regExp = /^(?=.{8,}$)(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[!@#$%^&*()_\-+={}[\]|\\:;"'<>,.?/~`]).+$/;
+        if (!regExp.test(password)) {
+            toast.error(
+                "Password must be at least 8 characters long and include uppercase, lowercase, number, and special character."
+
+            )
+        }
+        createUserWithEmailAndPassword(auth, email, password)
+            .then((res) => {
+                console.log(res);
+                toast.success("Signup successful");
+            })
+            .catch((e) => {
+                toast.error(e.message);
+            });
     };
 
     return (
-
-
-
         <div className="min-h-screen flex items-center justify-center bg-gray-100">
             <div className="bg-white shadow-lg rounded-xl p-8 w-full max-w-md">
                 <h2 className="text-2xl font-semibold text-center mb-6 text-indigo-600">
                     Sign Up
                 </h2>
 
-                {/* === FORM START === */}
-
                 <form onSubmit={handleSignup}>
-
                     <div className="mb-4">
                         <label className="block text-gray-700 mb-1 font-medium text-left">
                             Email
                         </label>
                         <input
+                            name="email"
                             type="email"
                             placeholder="Enter your email"
                             className="w-full border px-3 py-2 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500"
@@ -38,16 +59,22 @@ const SignUp = () => {
                         />
                     </div>
 
-                    <div className="mb-4">
+                    <div className="mb-4 relative">
                         <label className="block text-gray-700 mb-1 font-medium text-left">
                             Password
                         </label>
                         <input
-                            type="password"
+                            name="password"
+                            type={show ? "text" : "password"}
                             placeholder="Enter password"
                             className="w-full border px-3 py-2 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500"
                             required
                         />
+
+                        <span onClick={()=>setShow(!show)} className='absolute right-[8px] top-[40px] cursor-pointer z-50'>
+                            
+                            {show ? <IoEyeOutline /> : <FaEyeSlash />}
+                        </span>
                     </div>
 
                     <button
@@ -57,14 +84,12 @@ const SignUp = () => {
                         Sign Up
                     </button>
 
-                    {/* Divider */}
                     <div className="flex items-center my-6">
                         <div className="flex-grow h-px bg-gray-300"></div>
                         <span className="mx-4 text-gray-500 font-medium">or</span>
                         <div className="flex-grow h-px bg-gray-300"></div>
                     </div>
 
-                    {/* Continue with Google */}
                     <button
                         type="button"
                         className="w-full flex items-center justify-center gap-2 border border-gray-300 py-2 rounded-lg hover:bg-gray-100 transition"
@@ -77,7 +102,6 @@ const SignUp = () => {
                         Continue with Google
                     </button>
                 </form>
-                {/* === FORM END === */}
 
                 <p className="text-sm text-gray-500 mt-4 text-center">
                     Already have an account?{" "}
