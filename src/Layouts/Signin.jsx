@@ -23,6 +23,10 @@ const Signin = () => {
         signInWithEmailAndPassword(auth, email, password)
 
             .then((res) => {
+                // if(!res.user?.emailVarified){
+                //     toast.error("your email is not varified")
+                //     return;
+                // }
                 console.log(res)
                 setUser(res.user)
                 toast.success("Signin successful");

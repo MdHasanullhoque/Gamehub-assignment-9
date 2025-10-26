@@ -1,4 +1,4 @@
-import { createUserWithEmailAndPassword } from 'firebase/auth';
+import { createUserWithEmailAndPassword, updateProfile } from 'firebase/auth';
 import React, { useState } from 'react';
 import { Link } from "react-router-dom";
 import { auth } from '../firebase/firebase.config';
@@ -11,27 +11,42 @@ const SignUp = () => {
 
     const handleSignup = (e) => {
         e.preventDefault();
+        const displayName = e.target.name.value;
+        const photoURL = e.target.photo.value;
         const email = e.target.email.value;
         const password = e.target.password.value;
 
-        console.log("signup enter", { email, password });
+        console.log("signup enter", { displayName, photoURL, email, password });
+
+
         console.log(password.length);
-        // if (password.length < 6) {
-        //     toast.error("Password should be at least 6 digit")
-        //     return;
-        // }
-
-        const regExp = /^(?=.{8,}$)(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[!@#$%^&*()_\-+={}[\]|\\:;"'<>,.?/~`]).+$/;
-        if (!regExp.test(password)) {
-            toast.error(
-                "Password must be at least 8 characters long and include uppercase, lowercase, number, and special character."
-
-            )
+        if (password.length < 6) {
+            toast.error("Password should be at least 6 digit")
+            return;
         }
+
+        // const regExp = /^(?=.{8,}$)(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[!@#$%^&*()_\-+={}[\]|\\:;"'<>,.?/~`]).+$/;
+        // if (!regExp.test(password)) {
+        //     toast.error(
+        //         "Password must be at least 8 characters long and include uppercase, lowercase, number, and special character."
+
+        //     )
+        // }
         createUserWithEmailAndPassword(auth, email, password)
             .then((res) => {
+                updateProfile(res.user, {
+                    displayName,
+                    photoURL,
+                }).then((res)=>{
+                    console.log(res);
+                    toast.success("SignUp Successful")
+                })
+                .catch((e)=>{
+                    toast.error(e.message)
+                })
+
                 console.log(res);
-                toast.success("Signup successful");
+                toast.success("SignUp Successful");
             })
             .catch((e) => {
                 toast.error(e.message);
@@ -46,6 +61,33 @@ const SignUp = () => {
                 </h2>
 
                 <form onSubmit={handleSignup}>
+
+                    <div className="mb-4">
+                        <label className="block text-gray-700 mb-1 font-medium text-left">
+                            Name
+                        </label>
+                        <input
+                            name="name"
+                            type="text"
+                            placeholder="Your Name"
+                            className="w-full border px-3 py-2 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                            required
+                        />
+                    </div>
+
+                    <div className="mb-4">
+                        <label className="block text-gray-700 mb-1 font-medium text-left">
+                            Photo
+                        </label>
+                        <input
+                            name="photo"
+                            type="text"
+                            placeholder="Your photo url here"
+                            className="w-full border px-3 py-2 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                            required
+                        />
+                    </div>
+
                     <div className="mb-4">
                         <label className="block text-gray-700 mb-1 font-medium text-left">
                             Email
@@ -71,8 +113,8 @@ const SignUp = () => {
                             required
                         />
 
-                        <span onClick={()=>setShow(!show)} className='absolute right-[8px] top-[40px] cursor-pointer z-50'>
-                            
+                        <span onClick={() => setShow(!show)} className='absolute right-[8px] top-[40px] cursor-pointer z-50'>
+
                             {show ? <IoEyeOutline /> : <FaEyeSlash />}
                         </span>
                     </div>
