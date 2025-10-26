@@ -1,12 +1,13 @@
 import React, { useState } from 'react';
 import { Link } from "react-router-dom";
 import { IoEyeOutline, IoEyeOffOutline } from "react-icons/io5";
-import { signInWithEmailAndPassword, signOut } from 'firebase/auth';
+import { GoogleAuthProvider, ProviderId, signInWithEmailAndPassword, signInWithPopup, signOut } from 'firebase/auth';
 import { auth } from '../firebase/firebase.config';
 import { toast, ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 
 
+const googleProvider = new GoogleAuthProvider();
 
 const Signin = () => {
     const [user, setUser] = useState(null)
@@ -27,14 +28,39 @@ const Signin = () => {
                 toast.success("Signin successful");
             })
             .catch((e) => {
-                toast.error(e.message);
-                <ToastContainer position="top-right" />
+                console.log(e)
+                console.log(e.code);
+                if (e.code == "auth/email-already-in-use") {
+                    toast.error("User already exist in database");
+                }
+                else {
+                    toast.error(e.message);
+                    <ToastContainer position="top-right" />
+                }
+
 
             });
 
 
     }
     console.log(user)
+
+
+    const handleGoogleSignin = () => {
+        signInWithPopup(auth, googleProvider)
+            .then((res) => {
+                console.log(res)
+                setUser(res.user)
+                toast.success("Signin successful");
+            })
+            .catch((e) => {
+                toast.error(e.message);
+                <ToastContainer position="top-right" />
+
+            });
+    };
+
+
 
     const handleSignOut = () => {
         signOut(auth).then(() => {
@@ -113,12 +139,8 @@ const Signin = () => {
                 </div>
 
                 {/* Google Button */}
-                <button className="w-full flex items-center justify-center gap-2 border bg-white text-black border-gray-300 py-2 rounded-lg hover:bg-gray-100 transition">
-                    <img
-                        src="https://upload.wikimedia.org/wikipedia/commons/5/53/Google_%22G%22_Logo.svg"
-                        alt="Google Logo"
-                        className="w-5 h-5"
-                    />
+                <button onClick={handleGoogleSignin} className="cursor-pointer w-full flex items-center justify-center gap-2 border bg-white text-black border-gray-300 py-2 rounded-lg hover:bg-gray-100 transition">
+
                     Continue with Google
                 </button>
 
