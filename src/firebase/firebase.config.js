@@ -6,12 +6,12 @@ import { getAuth } from "firebase/auth";
 
 // Your web app's Firebase configuration
 const firebaseConfig = {
-  apiKey: "AIzaSyB8RC-SMUxkQ6Kh-RXShHeNjpsjfW3cp2M",
-  authDomain: "gamehub-3d155.firebaseapp.com",
-  projectId: "gamehub-3d155",
-  storageBucket: "gamehub-3d155.firebasestorage.app",
-  messagingSenderId: "733982828397",
-  appId: "1:733982828397:web:3e2223975c9991653e9c64"
+    apiKey: import.meta.env.VITE_apiKey,
+    authDomain: import.meta.env.VITE_ authDomain,
+    projectId: import.meta.env.VITE_projectId,
+    storageBucket: import.meta.env.VITE_ storageBucket,
+    messagingSenderId: import.meta.env.VITE_  messagingSenderId,
+    appId: import.meta.env.VITE_ appId,
 };
 
 // Initialize Firebase
