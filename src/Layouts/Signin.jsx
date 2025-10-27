@@ -1,7 +1,7 @@
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 import { Link } from "react-router-dom";
 import { IoEyeOutline, IoEyeOffOutline } from "react-icons/io5";
-import { GoogleAuthProvider, ProviderId, signInWithEmailAndPassword, signInWithPopup, signOut } from 'firebase/auth';
+import { GoogleAuthProvider, ProviderId, sendPasswordResetEmail, signInWithEmailAndPassword, signInWithPopup, signOut } from 'firebase/auth';
 import { auth } from '../firebase/firebase.config';
 import { toast, ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
@@ -12,7 +12,8 @@ const googleProvider = new GoogleAuthProvider();
 const Signin = () => {
     const [user, setUser] = useState(null)
     const [show, setShow] = useState(false);
-
+    // const [email, setEmail] = useState(null)
+    const emailRef = useRef(null)
     const handleSignin = (e) => {
         e.preventDefault();
         const email = e.target.email?.value;
@@ -75,6 +76,24 @@ const Signin = () => {
         })
 
     }
+    const handleForgetPassword = () => {
+        const email = emailRef.current?.value;
+
+        sendPasswordResetEmail(auth, email).then(res => {
+            console.log(res)
+            toast.success("Check your email to reset password")
+        }).catch(e => {
+            toast.error(e.message)
+        })
+    }
+
+
+
+
+
+
+
+
 
     return (
         <div className="min-h-screen flex items-center justify-center bg-gray-100">
@@ -102,6 +121,9 @@ const Signin = () => {
                             <input
                                 name="email"
                                 type="email"
+                                ref={emailRef}
+                                // value={email}
+                                // onChange={(e) => setEmail(e.target.value)}
                                 placeholder="Enter your email"
                                 className="w-full border px-3 py-2 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500"
                                 required
@@ -125,6 +147,11 @@ const Signin = () => {
                                 {show ? <IoEyeOffOutline size={20} /> : <IoEyeOutline size={20} />}
                             </span>
                         </div>
+
+                        {/* forget paass */}
+                        <button className='hover:underline
+                         flex text-left mb-2 cursor-pointer'
+                            onClick={handleForgetPassword} type='button'>Forget Password?</button>
 
                         {/* Submit Button */}
                         <button
