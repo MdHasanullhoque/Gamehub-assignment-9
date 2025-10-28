@@ -76,17 +76,36 @@ const Signin = () => {
         })
 
     }
-    const handleForgetPassword = () => {
-        const email = emailRef.current?.value;
+    // const handleForgetPassword = () => {
+    //     const email = emailRef.current.value;
 
-        sendPasswordResetEmail(auth, email).then(res => {
-            console.log(res)
-            toast.success("Check your email to reset password")
-        }).catch(e => {
-            toast.error(e.message)
-        })
-    }
+    //     sendPasswordResetEmail(auth, email).then(res => {
+    //         console.log(res)
+    //         toast.success("Check your email to reset password")
+    //     }).catch(e => {
+    //         toast.error(e.message)
+    //     })
+    // }
+    const handleForgetPassword = async () => {
+        const email = emailRef.current.value;
 
+        if (!email) {
+            toast.error("Please enter your email first");
+            return;
+        }
+
+        try {
+            await sendPasswordResetEmail(auth, email);
+            toast.success("Password reset email sent! Check your inbox (or spam)");
+        } catch (e) {
+            console.error("Error sending reset email:", e.code);
+            let msg = "Something went wrong";
+            if (e.code === "auth/user-not-found") msg = "No user found with that email";
+            else if (e.code === "auth/invalid-email") msg = "Invalid email format";
+            else if (e.code === "auth/network-request-failed") msg = "Network issue, try again later";
+            toast.error(msg);
+        }
+    };
 
 
 
