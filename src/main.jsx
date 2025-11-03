@@ -8,10 +8,14 @@ import { RouterProvider } from "react-router";
 import router from './Routes/router.jsx'
 import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
+import AuthProvider from './Context/AuthProvider.jsx';
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
-    <RouterProvider router={router}></RouterProvider>
-    <ToastContainer />
+    <AuthProvider>
+      <RouterProvider router={router}></RouterProvider>
+      <ToastContainer />
+    </AuthProvider>
+
   </StrictMode>,
 )

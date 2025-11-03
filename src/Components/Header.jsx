@@ -1,16 +1,20 @@
 // import React, { useEffect } from 'react';
-import { useEffect } from "react";
+import { useContext, useEffect } from "react";
 
 // import { NavLink } from 'react-router';
 import { NavLink, useLocation, useNavigate } from 'react-router-dom';
+import { AuthContext } from "../Context/AuthContext";
 
 
 const Header = () => {
+    const result = useContext(AuthContext)
+    console.log(result)
+
     const location = useLocation();
     const navigate = useNavigate();
 
     useEffect(() => {
-        
+
         if (location.pathname !== "/") {
             navigate("/", { replace: true });
         }
@@ -65,3 +69,5 @@ const Header = () => {
 };
 
 export default Header;
+
+
