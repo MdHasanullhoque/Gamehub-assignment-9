@@ -1,5 +1,5 @@
 // import React, { useEffect } from 'react';
-import { useContext, useEffect } from "react";
+import { use, useContext, useEffect } from "react";
 
 // import { NavLink } from 'react-router';
 import { NavLink, useLocation, useNavigate } from 'react-router-dom';
@@ -7,8 +7,10 @@ import { AuthContext } from "../Context/AuthContext";
 
 
 const Header = () => {
-    const result = useContext(AuthContext)
-    console.log(result)
+    // const result = useContext(AuthContext)
+    // console.log(result)
+    const { user } = use(AuthContext)
+    console.log(user)
 
     const location = useLocation();
     const navigate = useNavigate();

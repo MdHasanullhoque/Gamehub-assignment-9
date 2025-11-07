@@ -1,13 +1,19 @@
 import { createUserWithEmailAndPassword, updateProfile } from 'firebase/auth';
-import React, { useState } from 'react';
+import React, { useContext, useState } from 'react';
 import { Link } from "react-router-dom";
 import { auth } from '../firebase/firebase.config';
 import { toast } from "react-toastify";
 import { IoEyeOutline } from "react-icons/io5";
 import { FaEyeSlash } from "react-icons/fa";
+import { AuthContext } from '../Context/AuthContext';
+import { sendEmailVerification } from "firebase/auth";
 
 const SignUp = () => {
     const [show, setShow] = useState(false);
+    const { createUserEmailAndPasswordFunc,
+        updateProfileFunc,
+        sendEmailVerificationFunc,
+    } = useContext(AuthContext)
 
     const handleSignup = (e) => {
         e.preventDefault();
@@ -15,6 +21,8 @@ const SignUp = () => {
         const photoURL = e.target.photo.value;
         const email = e.target.email.value;
         const password = e.target.password.value;
+
+
 
         console.log("signup enter", { displayName, photoURL, email, password });
 
@@ -32,20 +40,31 @@ const SignUp = () => {
 
         //     )
         // }
-        createUserWithEmailAndPassword(auth, email, password)
+        // createUserWithEmailAndPassword(auth, email, password)
+        createUserEmailAndPasswordFunc(email, password)
             .then((res) => {
-                updateProfile(res.user, {
-                    displayName,
-                    photoURL,
-                }).then((res)=>{
-                    console.log(res);
-                    toast.success("SignUp Successful")
-                })
-                .catch((e)=>{
-                    toast.error(e.message)
-                })
 
-                console.log(res);
+                updateProfileFunc(displayName, photoURL,)
+
+                // .then((res) => {
+                //     console.log(res);
+                //     toast.success("SignUp Successful")
+                // })
+                //     .catch((e) => {
+                //         toast.error(e.message)
+                //     })
+
+                // console.log(res);
+
+                // 
+                sendEmailVerificationFunc()
+
+                    .then(() =>
+                        toast.success("Verification email sent! Please check your inbox."))
+                    .catch((e) => toast.error("Failed to send verification: " + e.message));
+
+
+
                 toast.success("SignUp Successful");
             })
             .catch((e) => {
