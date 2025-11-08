@@ -3,6 +3,10 @@ import { createRoot } from 'react-dom/client'
 import './index.css'
 import App from './App.jsx'
 
+// slider css
+import "slick-carousel/slick/slick.css";
+import "slick-carousel/slick/slick-theme.css";
+
 // import { RouterProvider } from 'react-router'
 import { RouterProvider } from "react-router";
 import router from './Routes/router.jsx'

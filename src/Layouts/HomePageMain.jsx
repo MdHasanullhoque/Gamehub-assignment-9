@@ -1,5 +1,9 @@
 import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
+import BannerSlider from "./BannerSlider";
+
+
+
 
 const HomePageMain = () => {
     const [games, setGames] = useState([]);
@@ -14,25 +18,31 @@ const HomePageMain = () => {
 
     return (
         <div>
+
             {/* Banner Section */}
             <section className="my-10">
-                <h2 className="text-3xl font-bold text-center mb-5"> Featured Games</h2>
-                <div className="flex justify-center gap-5">
-                    <img src="https://placehold.co/300x180?text=Game+Banner+1" alt="Banner 1" />
-                    <img src="https://placehold.co/300x180?text=Game+Banner+2" alt="Banner 2" />
-                    <img src="https://placehold.co/300x180?text=Game+Banner+3" alt="Banner 3" />
-                </div>
+
+                {/* <h2 className="text-3xl font-bold text-center mb-5"> Featured Games</h2> */}
+
+
+                <BannerSlider />
+
+
+
+
             </section>
 
             {/* Popular Games Section */}
             <section className="my-10 text-center">
-                <h3 className="text-3xl font-bold mb-10">Popular Games</h3>
+                <h3 className="text-3xl font-bold mb-10 ">Popular Games</h3>
 
                 <div className="grid sm:grid-cols-1 md:grid-cols-3 gap-6 max-w-6xl mx-auto">
                     {games.map((game) => (
                         <div
                             key={game.id}
-                            className="bg-white shadow-lg rounded-2xl overflow-hidden hover:shadow-2xl transition-all duration-300"
+                            className="bg-white shadow-lg rounded-2xl overflow-hidden hover:shadow-2xl 
+                            transition-all duration-300"
+                            onClick={() => navigate(`/PopularGameDetails/${game.id}`)}
                         >
                             <img
                                 src={game.coverPhoto}
@@ -55,7 +65,7 @@ const HomePageMain = () => {
                 {/* Show All Button */}
                 <div className="mt-6">
                     <button
-                        onClick={() => navigate("/GamesList")} 
+                        onClick={() => navigate("/GamesList")}
                         className="bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600 transition"
                     >
                         Show All Games
@@ -66,6 +76,9 @@ const HomePageMain = () => {
             {/* Newsletter Section */}
             <section className="my-10 text-center bg-gray-100 py-6">
                 <h3 className="text-2xl font-semibold mb-3">Subscribe to our Newsletter</h3>
+                <p className="mb-5 ">“To get the latest game updates, exclusive offers,
+                     and exciting news straight to your inbox.<br></br> Stay ahead and never
+                      miss out on new releases and promotions!”</p>
                 <input
                     type="email"
                     placeholder="Enter your email"

@@ -30,7 +30,8 @@ const GamesDetails = () => {
             </p>
             <p className="text-gray-700 mb-3">{game.description}</p>
             <p className="font-medium text-yellow-500 mb-3">Ratings: {game.ratings}</p>
-            
+
+            <button className="btn btn-primary">Click to Install</button>
            
         </div>
     );

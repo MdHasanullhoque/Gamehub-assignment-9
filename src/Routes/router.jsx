@@ -7,7 +7,8 @@ import GamesDetails from "../Layouts/GamesDetails";
 import SignUp from "../Layouts/SignUp";
 import Signin from "../Layouts/Signin";
 import Privateroute from "../PrivateRoute/Privateroute";
-
+import PopularGameDetails from "../Layouts/PopularGameDetails";
+import NotFound from "../Layouts/NotFound";
 const router = createBrowserRouter([
     {
         path: "/",
@@ -29,8 +30,12 @@ const router = createBrowserRouter([
                     )
             },
 
+           
+
 
             { path: "/GamesDetails/:id", element: <GamesDetails /> },
+
+            { path: "/PopularGameDetails/:id", element: <PopularGameDetails /> },
 
             { path: "/signup", element: <SignUp /> },
 
@@ -42,7 +47,7 @@ const router = createBrowserRouter([
     },
 
 
-    { path: "/*", element: <h2>Error 404</h2> } // unknown URL → homepage
+    { path: "/*", element: <NotFound /> } // unknown URL → homepage
 
 
 ]);
