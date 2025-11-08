@@ -65,18 +65,23 @@ const Header = () => {
                     </button>
 
                     <div
-                        className="dropdown menu w-52 rounded-box bg-base-100 shadow-sm p-2"
+                        className="dropdown menu w-52 rounded-box bg-base-200 shadow-sm p-2"
                         popover="auto"
                         id="popover-1"
                         style={{ positionAnchor: "--anchor-1" }}
                     >
-                        <p>{user.email}</p>
-                        <h2>{user.displayName || "User"}</h2>
+                        <h1 className="font-semibold text-left">My Profile</h1>
+
+
+                        <div className="text-left mt-5">
+                            <p>{user.email}</p>
+                            <h2>Name: {user.displayName || "User"}</h2>
+                        </div>
 
 
                         <button
                             onClick={handleSignOut}
-                            className="border-2 px-4 py-1 rounded-lg text-indigo-600 hover:bg-indigo-50"
+                            className="border-2 px-4 py-1 rounded-lg mt-5 w-full text-indigo-600 hover:bg-indigo-50"
                         >
                             Sign Out
                         </button>
