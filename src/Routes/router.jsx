@@ -9,6 +9,7 @@ import Signin from "../Layouts/Signin";
 import Privateroute from "../PrivateRoute/Privateroute";
 import PopularGameDetails from "../Layouts/PopularGameDetails";
 import NotFound from "../Layouts/NotFound";
+import TopRatedGames from "../Layouts/TopRatedGames";
 const router = createBrowserRouter([
     {
         path: "/",
@@ -30,12 +31,17 @@ const router = createBrowserRouter([
                     )
             },
 
-           
+
 
 
             { path: "/GamesDetails/:id", element: <GamesDetails /> },
 
             { path: "/PopularGameDetails/:id", element: <PopularGameDetails /> },
+
+            {
+                path: "/top-rated",
+                element: <TopRatedGames /> //additional routes
+            },
 
             { path: "/signup", element: <SignUp /> },
 
