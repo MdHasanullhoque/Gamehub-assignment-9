@@ -241,7 +241,7 @@ const Signin = () => {
     // 🔹 Handle email/password login
     const handleSignin = (e) => {
         e.preventDefault();
-        console.log("Signin function called ✅");
+        console.log("Signin function called ");
         const email = e.target.email?.value.trim();
         const password = e.target.password?.value.trim();
 
@@ -276,15 +276,15 @@ const Signin = () => {
             .catch((e) => toast.error(e.message));
     };
 
-    // 🔹 Handle sign out
-    const handleSignOut = () => {
-        signoutUserFunc()
-            .then(() => {
-                toast.success("Signout successful");
-                setUser(null);
-            })
-            .catch((e) => toast.error(e.message));
-    };
+    // //  Handle sign out
+    // const handleSignOut = () => {
+    //     signoutUserFunc()
+    //         .then(() => {
+    //             toast.success("Signout successful");
+    //             setUser(null);
+    //         })
+    //         .catch((e) => toast.error(e.message));
+    // };
 
     // 🔹 Handle forgot password
     const handleForgetPassword = () => {
@@ -303,77 +303,61 @@ const Signin = () => {
                     Sign in
                 </h2>
 
-                {user ? (
-                    <div className="text-center space-y-3">
-                        <img
-                            src={user?.photoURL || "https://placekitten.com/100/100"}
-                            alt="user"
-                            className="w-32 h-32 rounded-full mx-auto"
+
+                <form onSubmit={handleSignin}>
+                    {/* Email */}
+                    <div className="mb-4 text-left">
+                        <label className="block text-gray-700 mb-1 font-medium">
+                            Email
+                        </label>
+                        <input
+                            name="email"
+                            type="email"
+                            ref={emailRef}
+                            placeholder="Enter your email"
+                            className="w-full border px-3 py-2 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                            required
                         />
-                        <p>{user.email}</p>
-                        <h2>{user.displayName || "User"}</h2>
-                        <button
-                            onClick={handleSignOut}
-                            className="border-2 px-4 py-1 rounded-lg text-indigo-600 hover:bg-indigo-50"
-                        >
-                            Sign Out
-                        </button>
                     </div>
-                ) : (
-                    <form onSubmit={handleSignin}>
-                        {/* Email */}
-                        <div className="mb-4 text-left">
-                            <label className="block text-gray-700 mb-1 font-medium">
-                                Email
-                            </label>
-                            <input
-                                name="email"
-                                type="email"
-                                ref={emailRef}
-                                placeholder="Enter your email"
-                                className="w-full border px-3 py-2 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500"
-                                required
-                            />
-                        </div>
 
-                        {/* Password */}
-                        <div className="mb-4 relative">
-                            <label className="block text-gray-700 mb-1 font-medium text-left">
-                                Password
-                            </label>
-                            <input
-                                name="password"
-                                type={show ? "text" : "password"}
-                                placeholder="Enter password"
-                                className="w-full border px-3 py-2 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500"
-                                required
-                            />
-                            <span
-                                onClick={() => setShow(!show)}
-                                className="absolute right-[8px] top-[40px] cursor-pointer text-gray-500"
-                            >
-                                {show ? <IoEyeOffOutline size={20} /> : <IoEyeOutline size={20} />}
-                            </span>
-                        </div>
-
-                        {/* Forget Password */}
-                        <button
-                            type="button"
-                            onClick={handleForgetPassword}
-                            className="hover:underline flex text-left mb-2 text-sm text-indigo-600"
+                    {/* Password */}
+                    <div className="mb-4 relative">
+                        <label className="block text-gray-700 mb-1 font-medium text-left">
+                            Password
+                        </label>
+                        <input
+                            name="password"
+                            type={show ? "text" : "password"}
+                            placeholder="Enter password"
+                            className="w-full border px-3 py-2 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                            required
+                        />
+                        <span
+                            onClick={() => setShow(!show)}
+                            className="absolute right-[8px] top-[40px] cursor-pointer text-gray-500"
                         >
-                            Forgot Password?
-                        </button>
+                            {show ? <IoEyeOffOutline size={20} /> : <IoEyeOutline size={20} />}
+                        </span>
+                    </div>
 
-                        {/* Submit */}
-                        <button
-                            type="submit"
-                            className="w-full bg-indigo-600 text-white py-2 rounded-lg hover:bg-indigo-700 transition font-medium"
-                        >
-                            Sign in
-                        </button>
-                    </form>
-                )}
+                    {/* Forget Password */}
+                    <button
+                        type="button"
+                        onClick={handleForgetPassword}
+                        className="hover:underline flex text-left mb-2 text-sm text-indigo-600"
+                    >
+                        Forgot Password?
+                    </button>
+
+                    {/* Submit */}
+                    <button
+                        type="submit"
+                        className="w-full bg-indigo-600 text-white py-2 rounded-lg hover:bg-indigo-700 transition font-medium"
+                    >
+                        Sign in
+                    </button>
+                </form>
+
 
                 {/* Divider */}
                 <div className="flex items-center my-6">
