@@ -1,6 +1,6 @@
 import { createUserWithEmailAndPassword, updateProfile } from 'firebase/auth';
 import React, { useContext, useState } from 'react';
-import { Link } from "react-router-dom";
+import { Link, Navigate, useNavigate } from "react-router-dom";
 import { auth } from '../firebase/firebase.config';
 import { toast } from "react-toastify";
 import { IoEyeOutline } from "react-icons/io5";
@@ -10,10 +10,13 @@ import { sendEmailVerification } from "firebase/auth";
 
 const SignUp = () => {
     const [show, setShow] = useState(false);
+    const navigate = useNavigate();
+
     const { createUserEmailAndPasswordFunc,
         updateProfileFunc,
         sendEmailVerificationFunc,
     } = useContext(AuthContext)
+
 
     const handleSignup = (e) => {
         e.preventDefault();
@@ -22,55 +25,33 @@ const SignUp = () => {
         const email = e.target.email.value;
         const password = e.target.password.value;
 
-
-
-        console.log("signup enter", { displayName, photoURL, email, password });
-
-
-        console.log(password.length);
         if (password.length < 6) {
-            toast.error("Password should be at least 6 digit")
+            toast.error("Password should be at least 6 characters");
             return;
         }
 
-        // const regExp = /^(?=.{8,}$)(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[!@#$%^&*()_\-+={}[\]|\\:;"'<>,.?/~`]).+$/;
-        // if (!regExp.test(password)) {
-        //     toast.error(
-        //         "Password must be at least 8 characters long and include uppercase, lowercase, number, and special character."
-
-        //     )
-        // }
-        // createUserWithEmailAndPassword(auth, email, password)
         createUserEmailAndPasswordFunc(email, password)
-            .then((res) => {
+            .then(() => {
+                // update profile info
+                updateProfileFunc(displayName, photoURL);
 
-                updateProfileFunc(displayName, photoURL,)
-
-                // .then((res) => {
-                //     console.log(res);
-                //     toast.success("SignUp Successful")
-                // })
-                //     .catch((e) => {
-                //         toast.error(e.message)
-                //     })
-
-                // console.log(res);
-
-                // 
+                // send email verification
                 sendEmailVerificationFunc()
+                    .then(() => {
+                        toast.success("Verification email sent! Please check your inbox.");
+                        toast.info("Please verify your email before logging in.");
 
-                    .then(() =>
-                        toast.success("Verification email sent! Please check your inbox."))
+
+                        auth.signOut();
+                        navigate("/signin");
+                    })
                     .catch((e) => toast.error("Failed to send verification: " + e.message));
-
-
-
-                toast.success("SignUp Successful");
             })
-            .catch((e) => {
-                toast.error(e.message);
-            });
+            .catch((e) => toast.error(e.message));
     };
+
+
+
 
     return (
         <div className="min-h-screen flex items-center justify-center bg-gray-100">

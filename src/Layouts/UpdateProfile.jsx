@@ -1,6 +1,6 @@
 
 
-import React, { useContext, useState } from "react";
+import React, { useContext, useEffect, useState } from "react";
 import { updateProfile } from "firebase/auth";
 import { auth } from "../firebase/firebase.config";
 import { useNavigate } from "react-router-dom";
@@ -28,6 +28,10 @@ const UpdateProfile = () => {
             console.error(error);
         }
     };
+    
+    useEffect(() => {
+        document.title = "GameHub | Update Profile";
+    }, []);
 
     return (
         <div className="max-w-md mx-auto mt-10 p-5 border rounded-xl shadow">
