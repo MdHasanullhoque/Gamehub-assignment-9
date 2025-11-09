@@ -1,3 +1,4 @@
+
 import { createBrowserRouter } from "react-router";
 
 import Home from "../Layouts/Home";
@@ -10,55 +11,51 @@ import Privateroute from "../PrivateRoute/Privateroute";
 import PopularGameDetails from "../Layouts/PopularGameDetails";
 import NotFound from "../Layouts/NotFound";
 import TopRatedGames from "../Layouts/TopRatedGames";
+import MyProfile from "../Layouts/MyProfile";
+import UpdateProfile from "../Layouts/UpdateProfile";
+
 const router = createBrowserRouter([
     {
         path: "/",
         element: <Home />,
         children: [
-            {
-                index: true,
-                element: <HomePageMain />
-            }, // homepage
-
-
+            { index: true, element: <HomePageMain /> },
             {
                 path: "/GamesList",
-                element:
-                    (
-                        <Privateroute>
-                            <GamesList />
-                        </Privateroute>
-                    )
+                element: (
+                    <Privateroute>
+                        <GamesList />
+                    </Privateroute>
+                ),
             },
-
-
-
-
             { path: "/GamesDetails/:id", element: <GamesDetails /> },
-
             { path: "/PopularGameDetails/:id", element: <PopularGameDetails /> },
-
+            { path: "/top-rated", element: <TopRatedGames /> },
             {
-                path: "/top-rated",
-                element: <TopRatedGames /> //additional routes
+                path: "/my-profile",
+                element: (
+                    <Privateroute>
+                        <MyProfile />
+                    </Privateroute>
+                ),
             },
-
-            { path: "/signup", element: <SignUp /> },
-
-            { path: "/signin", element: <Signin /> },
-
-
-
-        ]
+            {
+                path: "/update-profile",
+                element: (
+                    <Privateroute>
+                        <UpdateProfile />
+                    </Privateroute>
+                ),
+            },
+        ],
     },
 
+    //  routes
+    { path: "/signup", element: <SignUp /> },
+    { path: "/signin", element: <Signin /> },
 
-    { path: "/*", element: <NotFound /> } // unknown URL → homepage
-
-
+    // 404 route
+    { path: "/*", element: <NotFound /> },
 ]);
 
 export default router;
-
-
-
