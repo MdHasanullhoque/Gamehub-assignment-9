@@ -1,3 +1,68 @@
+# GameHub Project
+
+A responsive React application for showcasing popular games, providing user authentication, profile management, and interactive UI components.
+
+## Features
+- Responsive Navbar with dropdown menu
+- Banner slider for featured games
+- Popular games section with animated cards
+- Newsletter subscription section
+- User authentication using Firebase (Signin/Signup/Signout)
+- Profile view and update functionality
+- Responsive design for desktop, tablet, and mobile screens
+
+## Technologies & Libraries Used
+- **React** – Frontend library
+- **React Router DOM** – Client-side routing
+- **Tailwind CSS** – Utility-first CSS framework for styling
+- **Framer Motion** – Animations and motion effects
+- **Firebase Auth** – User authentication (Signin, Signup, Signout, Google Login)
+- **React Toastify** – Toast notifications
+- **React Spinners** – Loading indicators
+- **DaisyUI** – Tailwind CSS component library (optional)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 # React + Vite
 
 This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.

@@ -21,7 +21,7 @@ const HomePageMain = () => {
         <div>
 
             {/* Banner Section */}
-            <section className="my-10">
+            <section className="my-10 px-3 sm:px-6 lg:px-10">
 
 
                 {/* <h2 className="text-3xl font-bold text-center mb-5"> Featured Games</h2> */}
@@ -40,10 +40,10 @@ const HomePageMain = () => {
             </section>
 
             {/* Popular Games Section */}
-            <section className="my-10 text-center">
+            <section className="my-10 text-center px-3 sm:px-6 lg:px-10">
                 <h3 className="text-3xl font-bold mb-10 ">Popular Games</h3>
 
-                <div className="grid sm:grid-cols-1 md:grid-cols-3 gap-6 max-w-6xl mx-auto">
+                <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6 max-w-6xl mx-auto">
                     {games.map((game) => (
 
                         <motion.div
@@ -83,7 +83,7 @@ const HomePageMain = () => {
 
                 {/* Show All Button */}
 
-                <div className="flex flex-col sm:flex-row gap-4 justify-center mt-6">
+                <div className="flex flex-col sm:flex-row gap-4 justify-center mt-6 items-center">
 
                     <button
                         onClick={() => navigate("/GamesList")}
@@ -107,13 +107,13 @@ const HomePageMain = () => {
             {/* Newsletter Section */}
             <section className="my-10 text-center bg-gray-100 py-6">
                 <h3 className="text-2xl font-semibold mb-3">Subscribe to our Newsletter</h3>
-                <p className="mb-5 ">“To get the latest game updates, exclusive offers,
+                <p className="mb-5 text-sm sm:text-base leading-relaxed ">“To get the latest game updates, exclusive offers,
                     and exciting news straight to your inbox.<br></br> Stay ahead and never
                     miss out on new releases and promotions!”</p>
                 <input
                     type="email"
                     placeholder="Enter your email"
-                    className="border px-3 py-2 rounded w-64 mr-2"
+                    className="border px-3 py-2 rounded w-64 mr-2 mb-2"
                 />
                 <button className="bg-blue-500 text-white px-4 py-2 rounded">Subscribe</button>
             </section>

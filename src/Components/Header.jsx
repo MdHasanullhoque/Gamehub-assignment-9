@@ -21,9 +21,8 @@ const Header = () => {
     };
     console.log(loading)
     return (
-        <div className="flex justify-between items-center h-20 p-4 shadow-md border-b 
-            flex-wrap md:flex-nowrap gap-4 md:gap-0">
-            <h2 className="font-bold text-2xl text-center md:text-left w-full md:w-auto">GameHub</h2>
+        <div className="shadow-md border-b border-gray-200 max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 flex flex-wrap md:flex-nowrap items-center justify-between py-3 gap-3">
+            <h2 className="font-bold text-2xl md:text-left w-full md:w-auto">GameHub</h2>
 
             <div className="flex flex-wrap justify-center md:justify-end gap-4 md:gap-6 w-full md:w-auto">
                 <NavLink
@@ -71,7 +70,7 @@ const Header = () => {
                     </button>
 
                     <div
-                        className="dropdown menu w-52 rounded-box bg-base-200 shadow-sm p-2"
+                        className="dropdown menu w-52 sm:w-56 md:w-40 rounded-xl bg-white shadow-lg border border-gray-100 p-3 mt-3"
                         popover="auto"
                         id="popover-1"
                         style={{ positionAnchor: "--anchor-1" }}
@@ -87,14 +86,14 @@ const Header = () => {
                         {/* Buttons */}
                         <button
                             onClick={() => navigate("/my-profile")}
-                            className="border-2 px-4 py-1 rounded-lg mb-2 w-full text-indigo-600 hover:bg-indigo-50 text-sm sm:text-base"
+                            className="w-full text-left text-sm px-3 py-2 rounded-md hover:bg-blue-50 text-blue-600 font-medium transition"
                         >
                             View Profile
                         </button>
 
                         <button
                             onClick={() => navigate("/update-profile")}
-                            className="border-2 px-4 py-1 rounded-lg mb-2 w-full text-green-600 hover:bg-green-50 text-sm sm:text-base"
+                            className="w-full text-left text-sm px-3 py-2 rounded-md hover:bg-green-50 text-green-600 font-medium transition"
                         >
                             Update Info
                         </button>
