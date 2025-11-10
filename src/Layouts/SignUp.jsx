@@ -132,7 +132,7 @@ const SignUp = () => {
                         <div className="flex-grow h-px bg-gray-300"></div>
                     </div>
 
-                    <button
+                    {/* <button
                         type="button"
                         className="w-full flex items-center justify-center gap-2 border border-gray-300 py-2 rounded-lg hover:bg-gray-100 transition"
                     >
@@ -142,7 +142,7 @@ const SignUp = () => {
                             className="w-5 h-5"
                         />
                         Continue with Google
-                    </button>
+                    </button> */}
                 </form>
 
                 <p className="text-sm text-gray-500 mt-4 text-center">
