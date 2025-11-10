@@ -21,10 +21,11 @@ const Header = () => {
     };
     console.log(loading)
     return (
-        <div className="flex justify-between items-center h-20 p-4 shadow-md border-b">
-            <h2 className="font-bold text-2xl">GameHub</h2>
+        <div className="flex justify-between items-center h-20 p-4 shadow-md border-b 
+            flex-wrap md:flex-nowrap gap-4 md:gap-0">
+            <h2 className="font-bold text-2xl text-center md:text-left w-full md:w-auto">GameHub</h2>
 
-            <div className="flex gap-6">
+            <div className="flex flex-wrap justify-center md:justify-end gap-4 md:gap-6 w-full md:w-auto">
                 <NavLink
                     to="/"
                     className={({ isActive }) =>
@@ -86,14 +87,14 @@ const Header = () => {
                         {/* Buttons */}
                         <button
                             onClick={() => navigate("/my-profile")}
-                            className="border-2 px-4 py-1 rounded-lg mb-2 w-full text-indigo-600 hover:bg-indigo-50"
+                            className="border-2 px-4 py-1 rounded-lg mb-2 w-full text-indigo-600 hover:bg-indigo-50 text-sm sm:text-base"
                         >
                             View Profile
                         </button>
 
                         <button
                             onClick={() => navigate("/update-profile")}
-                            className="border-2 px-4 py-1 rounded-lg mb-2 w-full text-green-600 hover:bg-green-50"
+                            className="border-2 px-4 py-1 rounded-lg mb-2 w-full text-green-600 hover:bg-green-50 text-sm sm:text-base"
                         >
                             Update Info
                         </button>
